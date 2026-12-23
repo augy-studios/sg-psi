@@ -1,7 +1,7 @@
 // Bump on every deploy that changes anything this worker serves. The browser
 // compares this file byte for byte, so an unchanged VERSION means no update
 // reaches anybody and the update bar never appears.
-const VERSION = "v14";
+const VERSION = "v15";
 const CACHE = `sgpsi-${VERSION}`;
 
 // Kept across versions, so an update doesn't throw away what makes the site work
@@ -22,6 +22,7 @@ const NETWORK_TIMEOUT_MS = 6000;
 // response can't answer a navigation.
 const ASSETS = [
   "/",
+  "/liquid-glass.css",
   "/style.css",
   "/script.js",
   "/js/icons.js",
@@ -35,6 +36,8 @@ const ASSETS = [
   "/js/update.js",
   "/js/app-update.js",
   "/js/app-icon.js",
+  "/js/glass.js",
+  "/js/glass-page.js",
   "/vendor/leaflet/leaflet.js",
   "/vendor/leaflet/leaflet.css",
   "/manifest.json",

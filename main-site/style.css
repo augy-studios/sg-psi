@@ -1219,3 +1219,62 @@ body.view-map .status {
   .card-body { padding: 14px; }
   .brand-text h1 { font-size: 1.1rem; }
 }
+
+/* ---- liquid glass, per docs/liquid-glass-spec.md
+   js/glass.js says what is glass. The cards, tiles and pins are content:
+   plain surfaces. ---- */
+.card,
+.tile,
+.region-card {
+  background: var(--card);
+  box-shadow: var(--card-shadow);
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+}
+.pin {
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+}
+
+/* The status line floats only in the Map view. Elsewhere it is plain text. */
+.liquid-glass body:not(.view-map) .status[data-lens] {
+  background-color: transparent !important;
+  -webkit-backdrop-filter: none !important;
+  backdrop-filter: none !important;
+  box-shadow: none !important;
+}
+
+/* The chosen button keeps its brand tint. Text on glass takes the ink. */
+.liquid-glass .glass-btn[aria-selected="true"],
+.liquid-glass .map-controls .toggle-btn.active { --lens-tint: var(--brand-fill); }
+.liquid-glass .map-controls .segmented button:not(.active),
+.liquid-glass .map-controls .toggle-btn:not(.active) { color: var(--ink); }
+.liquid-glass .leaflet-popup-content-wrapper,
+.liquid-glass .chart-tip { --lens-tint: color-mix(in srgb, var(--bg) 78%, transparent); }
+.liquid-glass .leaflet-popup-tip { background: color-mix(in srgb, var(--bg) 82%, transparent); }
+.liquid-glass .leaflet-bar a { background: transparent; }
+
+/* The press flex must not take over the tray's own movement. */
+.liquid-glass .tray-buttons > button.glass-btn {
+  transition:
+    opacity calc(var(--tray-time) * 0.8) ease,
+    translate var(--tray-time) var(--tray-ease),
+    scale var(--tray-time) var(--tray-ease),
+    transform 0.15s ease,
+    background-color 0.15s ease,
+    color 0.15s ease;
+  transition-delay: calc(var(--i, 0) * 18ms), calc(var(--i, 0) * 18ms), calc(var(--i, 0) * 18ms), 0s, 0s, 0s;
+}
+.liquid-glass .tray.collapsed .tray-buttons > button.glass-btn { transition-delay: 0s; }
+.liquid-glass button.tray-tab {
+  transition: border-radius var(--tray-time) var(--tray-ease), background-color 0.2s ease;
+}
+.liquid-glass.tray-start-collapsed .tray-buttons > button.glass-btn { transition: none; }
+
+/* Dimming only. A fade here would leave the dialog's glass nothing to bend. */
+.liquid-glass .modal-backdrop { transition: background-color 0.2s ease, visibility 0s linear 0s; }
+.liquid-glass .modal-backdrop.hidden {
+  opacity: 1;
+  background-color: transparent;
+  transition: background-color 0.18s ease, visibility 0s linear 0.18s;
+}

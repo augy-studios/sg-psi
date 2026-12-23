@@ -55,6 +55,7 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jua&display=swap">
     <link rel="stylesheet" href="/vendor/leaflet/leaflet.css">
+    <link rel="stylesheet" href="/liquid-glass.css">
     <link rel="stylesheet" href="/style.css">
     <meta name="theme-color" content="#ccffcc" />
 
@@ -299,6 +300,12 @@
             <p class="mode-note" id="modeNote" hidden></p>
             <p class="modal-section-label">Brand colour</p>
             <div class="swatch-grid" id="swatchGrid"></div>
+            <p class="modal-section-label">Graphics</p>
+            <div class="mode-toggle" role="group" aria-label="Graphics quality">
+                <button class="mode-btn" type="button" data-glass-quality="high" aria-pressed="true">High</button>
+                <button class="mode-btn" type="button" data-glass-quality="low" aria-pressed="false">Low</button>
+            </div>
+            <p class="mode-note">High is liquid glass. Low is plain frosted glass, for a slower device.</p>
 
             <!-- Android app only (js/app-icon.js). -->
             <div id="appIcon" hidden>
@@ -378,6 +385,7 @@
     <script src="/js/update.js" defer></script>
     <script src="/js/app-update.js" defer></script>
     <script src="/js/app-icon.js" defer></script>
+    <script type="module" src="/js/glass.js"></script>
 </body>
 
 </html>

@@ -3,15 +3,26 @@
 The site at [sgpsi.uwuapps.org](https://sgpsi.uwuapps.org): a static page, no build step,
 plus Vercel Functions in `api/`.
 
+## Liquid glass
+
+The tray, the dialogs, and the controls, popups and tooltips over the map and the
+charts are liquid glass, to `docs/liquid-glass-spec.md` at the repo root: they bend
+the page behind them in Chromium, and are frosted with lit edges elsewhere. Cards,
+tiles and map pins are content, so they stay plain. `js/glass-page.js` and
+`liquid-glass.css` are copied from the spec unchanged; `js/glass.js` says what is
+glass here. Graphics Low in the Theme window brings back the plain frosted glass.
+
 ## Layout
 
 ```text
 main-site/
 ├── index.html, style.css, script.js   the page: five views, theme and alerts modals
+├── liquid-glass.css                   the glass (docs/liquid-glass-spec.md)
 ├── js/
 │   ├── theme.js, icons.js, ui.js      the uwuapps theme (uwuapps-theme.md), time-based mode included
 │   ├── update.js                      service worker registration, update bar and offline bar
 │   ├── bands.js                       NEA's PSI and PM2.5 bands, health advice, SGT formatting
+│   ├── glass.js, glass-page.js        liquid glass, and what is glass here
 │   ├── charts.js                      the SVG line chart behind Trends and Wind
 │   ├── map.js                         Leaflet on OpenStreetMap tiles
 │   ├── alerts.js                      PSI alerts: subscribing to web push, or FCM in the Android app
