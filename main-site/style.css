@@ -1266,7 +1266,7 @@ body.view-map .status {
   transition-delay: calc(var(--i, 0) * 18ms), calc(var(--i, 0) * 18ms), calc(var(--i, 0) * 18ms), 0s, 0s, 0s;
 }
 .liquid-glass .tray.collapsed .tray-buttons > button.glass-btn { transition-delay: 0s; }
-.liquid-glass button.tray-tab {
+.liquid-glass .tray > .tray-tab[data-lens] {
   transition: border-radius var(--tray-time) var(--tray-ease), background-color 0.2s ease;
 }
 .liquid-glass.tray-start-collapsed .tray-buttons > button.glass-btn { transition: none; }
