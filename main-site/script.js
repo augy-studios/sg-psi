@@ -311,6 +311,14 @@
     });
   }
 
+  // The status line's height, as --status-h, so the map's controls sit under it
+  // however many lines it runs to.
+  function watchStatus() {
+    new ResizeObserver(([entry]) => {
+      document.documentElement.style.setProperty("--status-h", `${entry.target.offsetHeight}px`);
+    }).observe($("#status"));
+  }
+
   function renderStatus() {
     const el = $("#statusText");
     const time = now?.psi?.time || now?.pm25?.time;
@@ -680,6 +688,7 @@
     buildThemeModal();
     wireModals();
     initTray();
+    watchStatus();
     wireTabs();
     wireControls();
     wireRefresh();

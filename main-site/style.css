@@ -1023,7 +1023,7 @@ body.view-map .status {
 .map-controls {
   position: fixed;
   z-index: 700;
-  top: calc(var(--hud-top) + 58px);
+  top: calc(var(--hud-top) + var(--status-h, 50px) + 8px);
   left: var(--hud-edge-left);
   display: flex;
   flex-wrap: wrap;
