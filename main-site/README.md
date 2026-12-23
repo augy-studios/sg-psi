@@ -8,7 +8,7 @@ plus Vercel Functions in `api/`.
 The tray, the dialogs, and the controls, popups and tooltips over the map and the
 charts are liquid glass, to `docs/liquid-glass-spec.md` at the repo root: they bend
 the page behind them in Chromium, and are frosted with lit edges elsewhere. Cards,
-tiles and map pins are content, so they stay plain. `js/glass-page.js` and
+tiles and map pins are content, so they stay plain. `js/glass-page.js`, `js/glass-blobs.js` and
 `liquid-glass.css` are copied from the spec unchanged; `js/glass.js` says what is
 glass here. Graphics Low in the Theme window brings back the plain frosted glass.
 
